@@ -1,22 +1,22 @@
-<<<<<<< HEAD
-# Sentinel
+# Project Sentinel
 
 An AI-powered robotic assistant running on Raspberry Pi.
 
 ## Current Features
 
-- Persistent Memory
-- Gemini AI Integration
-- Modular Software Architecture
+- Persistent memory
+- Gemini AI integration
+- Modular software architecture
 
-## Future Features
+## Planned Features
 
-- Voice Recognition
-- Vision
-- Motor Control
-- ROS2
+- Voice recognition
+- Computer vision
+- Robot control (STM32)
+- ROS 2 integration
 - Local LLM
-=======
-# Project_Sentinel
-This project is a fictional inspiring from transformers character Sentinel rest tech will be integrated later on.
->>>>>>> 2a81f71cba2785d87692b7edda18fdec56c8748c
+- Autonomous planning
+
+## Goal
+
+Project Sentinel aims to build a real-world AI robotic assistant inspired by the intelligence and personality of the Transformers universe while being designed for practical robotics and embedded systems.
