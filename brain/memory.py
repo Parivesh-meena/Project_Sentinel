@@ -1,30 +1,47 @@
 import json
-
-MEMORY_FILE = "/home/parivesh/sentinel/memory/memory.json"
-
-
-def save_memory(key, value):
-
-    try:
-        with open(MEMORY_FILE, "r") as file:
-            data = json.load(file)
-
-    except:
-        data = {}
-
-    data[key] = value
-
-    with open(MEMORY_FILE, "w") as file:
-        json.dump(data, file, indent=4)
+from pathlib import Path
 
 
-def get_memory(key):
+class Memory:
+    """
+    Handles Sentinel's long-term memory.
+    """
 
-    try:
-        with open(MEMORY_FILE, "r") as file:
-            data = json.load(file)
+    def __init__(self):
+        self.memory_file = Path("memory/memory.json")
+        self.memory = self.load()
 
-        return data.get(key, None)
+    def load(self):
 
-    except:
-        return None
+        if not self.memory_file.exists():
+            return {}
+
+        try:
+            with open(self.memory_file, "r") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+
+    def save(self):
+
+        with open(self.memory_file, "w") as f:
+            json.dump(self.memory, f, indent=4)
+
+    def set(self, key, value):
+
+        self.memory[key] = value
+        self.save()
+
+    def get(self, key):
+
+        return self.memory.get(key)
+
+    def delete(self, key):
+
+        if key in self.memory:
+            del self.memory[key]
+            self.save()
+
+    def show(self):
+
+        return self.memory
